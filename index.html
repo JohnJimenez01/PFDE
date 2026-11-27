@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fondo Unidos — Juntos construimos bienestar</title>
+<meta name="description" content="Prototipo demostrativo del portal del Fondo de Empleados. Información ficticia con fines de presentación." />
+<style>
+/* ============================================================
+   FONDO UNIDOS — Prototipo de portal
+   Edición rápida: todos los colores, fuentes y radios están en
+   las variables :root de abajo. El contenido (beneficios,
+   noticias, convenios, FAQ) vive en el bloque <script> al final,
+   en objetos JS claramente marcados con comentarios.
+   ============================================================ */
+
+:root{
+  /* Paleta */
+  --verde:#1f8a70;        /* principal: confianza, bienestar */
+  --verde-oscuro:#166455;
+  --verde-claro:#e6f4f0;
+  --coral:#ff7a59;        /* acento cálido: cercanía */
+  --coral-oscuro:#e85f3d;
+  --amarillo:#ffb703;     /* energía, recreación */
+  --azul:#2a6f97;         /* ahorro, educación financiera */
+  --tinta:#1b2b2a;        /* texto principal */
+  --gris:#5c6b69;         /* texto secundario */
+  --gris-claro:#f4f7f6;   /* fondos suaves */
+  --borde:#e2e8e6;
+  --blanco:#ffffff;
+
+  /* Tipografía */
+  --font:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+
+  /* Formas */
+  --r:16px;
+  --r-sm:10px;
+  --sombra:0 6px 24px rgba(27,43,42,.08);
+  --sombra-fuerte:0 14px 40px rgba(27,43,42,.16);
+  --max:1180px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  color:var(--tinta);
+  background:var(--blanco);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* ---------- Cinta demostrativa ---------- */
+.demo-ribbon{
+  background:var(--tinta);
+  color:#d9e6e3;
+  font-size:.78rem;
+  text-align:center;
+  padding:7px 16px;
+  letter-spacing:.3px;
+}
+.demo-ribbon strong{color:var(--amarillo)}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--borde);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.15rem;color:var(--verde-oscuro)}
+.logo .mark{
+  width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(135deg,var(--verde),var(--azul));
+  display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.1rem;
+  box-shadow:var(--sombra);
+}
+.logo small{display:block;font-size:.68rem;font-weight:600;color:var(--gris);letter-spacing:1px;text-transform:uppercase}
+.menu{display:flex;gap:6px;align-items:center}
+.menu a{
+  padding:9px 14px;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--gris);
+  transition:all .18s;
+}
+.menu a:hover{background:var(--verde-claro);color:var(--verde-oscuro)}
+.menu .cta{background:var(--coral);color:#fff;padding:10px 20px;box-shadow:var(--sombra)}
+.menu .cta:hover{background:var(--coral-oscuro);color:#fff}
+.burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px}
+.burger span{width:24px;height:2.5px;background:var(--tinta);border-radius:2px;transition:.3s}
+
+/* ---------- Botones ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  padding:13px 26px;border-radius:999px;font-weight:700;font-size:.95rem;
+  cursor:pointer;border:none;transition:transform .15s,box-shadow .15s,background .15s;
+  font-family:inherit;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:var(--sombra)}
+.btn-primary:hover{background:var(--coral-oscuro);box-shadow:var(--sombra-fuerte)}
+.btn-ghost{background:#fff;color:var(--verde-oscuro);border:2px solid var(--verde)}
+.btn-ghost:hover{background:var(--verde-claro)}
+.btn-sm{padding:9px 18px;font-size:.85rem}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#f0faf7 0%,#e9f3fb 100%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:72px 0 80px}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--verde-oscuro);
+  padding:7px 16px;border-radius:999px;font-size:.82rem;font-weight:700;box-shadow:var(--sombra);margin-bottom:20px;
+}
+.hero h1{font-size:clamp(2.1rem,4.5vw,3.3rem);line-height:1.12;font-weight:900;letter-spacing:-.5px;margin-bottom:18px}
+.hero h1 span{color:var(--verde)}
+.hero p.lead{font-size:1.12rem;color:var(--gris);max-width:520px;margin-bottom:28px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
+.hero-stats .stat strong{display:block;font-size:1.7rem;font-weight:900;color:var(--verde-oscuro)}
+.hero-stats .stat span{font-size:.82rem;color:var(--gris)}
+.hero-visual{position:relative}
+.hero-card{
+  background:#fff;border-radius:24px;padding:28px;box-shadow:var(--sombra-fuerte);
+  position:relative;z-index:2;
+}
+.hero-card h3{font-size:1.05rem;margin-bottom:4px}
+.hero-card .mini{font-size:.82rem;color:var(--gris);margin-bottom:18px}
+.hero-benefit{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--gris-claro)}
+.hero-benefit .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;flex:0 0 auto}
+.hero-benefit strong{font-size:.92rem;display:block}
+.hero-benefit small{font-size:.78rem;color:var(--gris)}
+.hero-blob{position:absolute;width:280px;height:280px;border-radius:50%;filter:blur(8px);opacity:.5;z-index:1}
+.blob1{background:var(--amarillo);top:-40px;right:-30px}
+.blob2{background:var(--coral);bottom:-50px;left:-40px;opacity:.35}
+
+/* ---------- Secciones ---------- */
+section.block{padding:84px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 52px}
+.section-head .tag{color:var(--coral);font-weight:800;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase}
+.section-head h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:900;letter-spacing:-.4px;margin:10px 0 14px}
+.section-head p{color:var(--gris);font-size:1.05rem}
+.bg-soft{background:var(--gris-claro)}
+
+/* ---------- Presentación / nosotros ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-grid .pillars{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pillar{background:#fff;border:1px solid var(--borde);border-radius:var(--r);padding:22px}
+.pillar .ico{font-size:1.6rem;margin-bottom:8px}
+.pillar strong{display:block;margin-bottom:4px}
+.pillar small{color:var(--gris);font-size:.86rem}
+.about-copy h2{font-size:2rem;font-weight:900;margin-bottom:16px;letter-spacing:-.4px}
+.about-copy p{color:var(--gris);margin-bottom:14px}
+
+/* ---------- Tres accesos principales ---------- */
+.access-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.access-card{
+  background:#fff;border-radius:var(--r);padding:32px 28px;border:1px solid var(--borde);
+  transition:transform .2s,box-shadow .2s;cursor:pointer;position:relative;overflow:hidden;
+}
+.access-card:hover{transform:translateY(-6px);box-shadow:var(--sombra-fuerte)}
+.access-card .num{position:absolute;top:14px;right:20px;font-size:3rem;font-weight:900;color:var(--gris-claro)}
+.access-card .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;margin-bottom:16px}
+.access-card h3{font-size:1.2rem;margin-bottom:8px}
+.access-card p{color:var(--gris);font-size:.92rem;margin-bottom:16px}
+.access-card .link{color:var(--verde);font-weight:700;font-size:.9rem}
+
+/* ---------- Beneficios ---------- */
+.ben-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.ben-tab{
+  padding:10px 20px;border-radius:999px;border:2px solid var(--borde);background:#fff;
+  font-weight:700;font-size:.9rem;cursor:pointer;color:var(--gris);transition:.18s;font-family:inherit;
+  display:flex;align-items:center;gap:7px;
+}
+.ben-tab.active{background:var(--verde);color:#fff;border-color:var(--verde)}
+.ben-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.ben-card{
+  background:#fff;border:1px solid var(--borde);border-radius:var(--r);padding:26px;
+  display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s;
+}
+.ben-card:hover{transform:translateY(-4px);box-shadow:var(--sombra)}
+.ben-card .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:16px}
+.ben-card h4{font-size:1.08rem;margin-bottom:8px}
+.ben-card p{color:var(--gris);font-size:.9rem;flex:1;margin-bottom:14px}
+.ben-card .adv{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--verde-oscuro);background:var(--verde-claro);padding:6px 12px;border-radius:999px;margin-bottom:16px;align-self:flex-start}
+.ben-card .more{background:none;border:none;color:var(--coral);font-weight:700;cursor:pointer;font-family:inherit;font-size:.9rem;text-align:left;padding:0;display:flex;align-items:center;gap:6px}
+
+/* ---------- Noticias ---------- */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.news-card{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--borde);display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.news-card:hover{transform:translateY(-4px);box-shadow:var(--sombra)}
+.news-card .thumb{height:160px;display:grid;place-items:center;font-size:3rem;color:#fff}
+.news-card .body{padding:22px;display:flex;flex-direction:column;flex:1}
+.news-card .meta{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.news-card .chip{font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--verde-claro);color:var(--verde-oscuro)}
+.news-card .date{font-size:.78rem;color:var(--gris)}
+.news-card h4{font-size:1.08rem;margin-bottom:8px}
+.news-card p{color:var(--gris);font-size:.9rem;flex:1}
+
+/* ---------- Convenios ---------- */
+.conv-cats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.conv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.conv-card{background:#fff;border:1px solid var(--borde);border-radius:var(--r-sm);padding:22px;text-align:center;transition:.18s}
+.conv-card:hover{box-shadow:var(--sombra);transform:translateY(-3px)}
+.conv-card .logo-ph{width:60px;height:60px;border-radius:14px;margin:0 auto 12px;display:grid;place-items:center;font-size:1.5rem;color:#fff}
+.conv-card strong{display:block;font-size:.98rem}
+.conv-card small{color:var(--gris);font-size:.8rem}
+.conv-card .cat-chip{display:inline-block;margin-top:10px;font-size:.7rem;font-weight:700;color:var(--azul);background:#e8f1f7;padding:3px 10px;border-radius:999px}
+
+/* ---------- Afiliación ---------- */
+.afil-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:18px;margin:24px 0}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-weight:800;flex:0 0 auto}
+.step strong{display:block;margin-bottom:2px}
+.step small{color:var(--gris)}
+.req-list{list-style:none;margin:18px 0}
+.req-list li{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:.95rem;color:var(--gris)}
+.req-list li::before{content:"✓";color:var(--verde);font-weight:900;background:var(--verde-claro);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;flex:0 0 auto}
+.afil-cta-box{background:linear-gradient(135deg,var(--verde),var(--azul));border-radius:var(--r);padding:36px;color:#fff;box-shadow:var(--sombra-fuerte)}
+.afil-cta-box h3{font-size:1.5rem;margin-bottom:10px}
+.afil-cta-box p{opacity:.9;margin-bottom:24px}
+.afil-cta-box .btn-primary{background:#fff;color:var(--verde-oscuro)}
+.afil-cta-box .btn-primary:hover{background:var(--amarillo);color:var(--tinta)}
+
+/* ---------- FAQ ---------- */
+.faq-wrap{max-width:780px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--borde);border-radius:var(--r-sm);margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:20px 24px;font-weight:700;font-size:1rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:inherit;color:var(--tinta)}
+.faq-q .plus{font-size:1.4rem;color:var(--verde);transition:transform .2s;flex:0 0 auto}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--gris)}
+.faq-a .inner{padding:0 24px 20px}
+
+/* ---------- Contacto ---------- */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
+.contact-info .item{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px}
+.contact-info .ico{width:46px;height:46px;border-radius:12px;background:var(--verde-claro);color:var(--verde-oscuro);display:grid;place-items:center;font-size:1.2rem;flex:0 0 auto}
+.contact-info strong{display:block}
+.contact-info small{color:var(--gris)}
+
+/* ---------- Formularios ---------- */
+.form-card{background:#fff;border:1px solid var(--borde);border-radius:var(--r);padding:30px;box-shadow:var(--sombra)}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.86rem;font-weight:700;margin-bottom:6px}
+.field label .req{color:var(--coral)}
+.field input,.field select,.field textarea{
+  width:100%;padding:12px 14px;border:1.5px solid var(--borde);border-radius:var(--r-sm);
+  font-family:inherit;font-size:.95rem;color:var(--tinta);background:#fff;transition:border .15s,box-shadow .15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px var(--verde-claro)}
+.field.error input,.field.error select,.field.error textarea{border-color:var(--coral-oscuro);box-shadow:0 0 0 3px #ffe6df}
+.field .msg{font-size:.78rem;color:var(--coral-oscuro);margin-top:5px;display:none}
+.field.error .msg{display:block}
+.field.ok input,.field.ok select{border-color:var(--verde)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.check-field{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--gris)}
+.check-field input{width:auto;margin-top:4px}
+.check-field a{color:var(--verde);font-weight:700;text-decoration:underline}
+
+/* ---------- Modal ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(27,43,42,.55);backdrop-filter:blur(3px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:var(--r);max-width:560px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--sombra-fuerte);animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-head{padding:24px 28px;border-bottom:1px solid var(--borde);display:flex;justify-content:space-between;align-items:center;gap:16px;position:sticky;top:0;background:#fff;border-radius:var(--r) var(--r) 0 0}
+.modal-head h3{font-size:1.3rem}
+.modal-close{background:var(--gris-claro);border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.2rem;color:var(--gris);flex:0 0 auto}
+.modal-close:hover{background:var(--coral);color:#fff}
+.modal-body{padding:28px}
+.modal-detail-ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:1.8rem;margin-bottom:18px}
+
+/* ---------- Pantalla de éxito ---------- */
+.success{text-align:center;padding:20px 10px}
+.success .check{width:84px;height:84px;border-radius:50%;background:var(--verde-claro);color:var(--verde);display:grid;place-items:center;font-size:2.6rem;margin:0 auto 20px;animation:popCheck .4s ease}
+@keyframes popCheck{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.success h3{font-size:1.5rem;margin-bottom:10px}
+.success p{color:var(--gris);margin-bottom:8px}
+.success .code{display:inline-block;background:var(--gris-claro);padding:8px 18px;border-radius:var(--r-sm);font-weight:800;color:var(--verde-oscuro);margin:14px 0;letter-spacing:1px}
+
+/* ---------- Footer ---------- */
+footer{background:var(--tinta);color:#c5d4d1;padding:60px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px}
+footer .logo{color:#fff}
+footer .logo small{color:#8ba39e}
+footer h5{color:#fff;font-size:.95rem;margin-bottom:16px;letter-spacing:.3px}
+footer ul{list-style:none}
+footer li{margin-bottom:9px;font-size:.9rem}
+footer a:hover{color:var(--amarillo)}
+footer .foot-about{font-size:.9rem;max-width:280px;margin-top:14px}
+.foot-bottom{border-top:1px solid #2e4240;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.82rem;color:#8ba39e}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--tinta);color:#fff;padding:14px 24px;border-radius:999px;box-shadow:var(--sombra-fuerte);z-index:200;font-weight:600;font-size:.9rem;transition:transform .35s ease;display:flex;align-items:center;gap:10px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ---------- Animación de entrada ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  .hero-grid,.about-grid,.afil-wrap,.contact-grid{grid-template-columns:1fr;gap:32px}
+  .access-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .hero-visual{order:-1}
+}
+@media(max-width:720px){
+  .menu{
+    position:fixed;top:72px;right:0;left:0;background:#fff;flex-direction:column;align-items:stretch;
+    padding:16px;gap:4px;box-shadow:var(--sombra);border-bottom:1px solid var(--borde);
+    transform:translateY(-120%);transition:transform .3s;max-height:calc(100vh - 72px);overflow-y:auto;
+  }
+  .menu.open{transform:translateY(0)}
+  .menu a{padding:13px 14px}
+  .burger{display:flex}
+  .form-row{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  section.block{padding:60px 0}
+  .demo-ribbon{font-size:.72rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ CINTA DEMOSTRATIVA ============ -->
+<div class="demo-ribbon">
+  🔎 <strong>Información demostrativa</strong> — Prototipo de presentación. Nombres, cifras, beneficios y convenios son ficticios y de ejemplo.
+</div>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="logo">
+      <span class="mark">FU</span>
+      <span>Fondo Unidos<small>Bienestar que crece contigo</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#nosotros" onclick="closeMenu()">El Fondo</a>
+      <a href="#beneficios" onclick="closeMenu()">Beneficios</a>
+      <a href="#convenios" onclick="closeMenu()">Convenios</a>
+      <a href="#noticias" onclick="closeMenu()">Noticias</a>
+      <a href="#faq" onclick="closeMenu()">Preguntas</a>
+      <a href="#contacto" onclick="closeMenu()">Contacto</a>
+      <a href="#afiliacion" class="cta" onclick="closeMenu()">Quiero afiliarme</a>
+    </nav>
+    <button class="burger" onclick="toggleMenu()" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div class="reveal in">
+      <span class="eyebrow">💚 Más de 1.200 asociados confían en nosotros</span>
+      <h1>Juntos construimos <span>bienestar</span> y mejores oportunidades</h1>
+      <p class="lead">El Fondo Unidos es tu aliado para ahorrar, acceder a créditos justos y disfrutar beneficios pensados para ti y tu familia.</p>
+      <div class="hero-actions">
+        <a href="#afiliacion" class="btn btn-primary">Quiero afiliarme →</a>
+        <a href="#beneficios" class="btn btn-ghost">Conoce nuestros beneficios</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>1.200+</strong><span>Asociados activos</span></div>
+        <div class="stat"><strong>$4.800M</strong><span>En ahorros administrados</span></div>
+        <div class="stat"><strong>15 años</strong><span>Acompañándote</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-blob blob1"></div>
+      <div class="hero-blob blob2"></div>
+      <div class="hero-card reveal in">
+        <h3>Tu bienestar en un solo lugar</h3>
+        <p class="mini">Esto podrías lograr como asociado</p>
+        <div class="hero-benefit"><span class="ico" style="background:var(--verde-claro)">💰</span><div><strong>Ahorra con propósito</strong><small>Planes flexibles desde $50.000/mes</small></div></div>
+        <div class="hero-benefit"><span class="ico" style="background:#fff0e9">🏦</span><div><strong>Créditos con tasas amigables</strong><small>Libre inversión, vivienda y más</small></div></div>
+        <div class="hero-benefit"><span class="ico" style="background:#fff7e0">🎉</span><div><strong>Recreación e integración</strong><small>Eventos para ti y tu familia</small></div></div>
+        <div class="hero-benefit"><span class="ico" style="background:#e8f1f7">🎓</span><div><strong>Educación y crecimiento</strong><small>Auxilios y capacitaciones</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRES ACCESOS ============ -->
+<section class="block" id="accesos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Empieza aquí</span>
+      <h2>¿Qué quieres hacer hoy?</h2>
+      <p>Tres caminos para aprovechar todo lo que el Fondo Unidos tiene para ti.</p>
+    </div>
+    <div class="access-grid">
+      <a href="#nosotros" class="access-card reveal"><span class="num">1</span><span class="ico" style="background:var(--verde-claro)">🤝</span><h3>Conoce el Fondo</h3><p>Descubre quiénes somos, nuestra historia y el propósito que nos mueve.</p><span class="link">Conocer más →</span></a>
+      <a href="#beneficios" class="access-card reveal"><span class="num">2</span><span class="ico" style="background:#fff7e0">🎁</span><h3>Explora los beneficios</h3><p>Ahorro, créditos, bienestar, educación y recreación en un mismo lugar.</p><span class="link">Ver beneficios →</span></a>
+      <a href="#afiliacion" class="access-card reveal"><span class="num">3</span><span class="ico" style="background:#fff0e9">✍️</span><h3>Inicia tu afiliación</h3><p>Un proceso sencillo para empezar a disfrutar de todas las ventajas.</p><span class="link">Afiliarme ahora →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOSOTROS ============ -->
+<section class="block bg-soft" id="nosotros">
+  <div class="container about-grid">
+    <div class="about-copy reveal">
+      <span class="tag" style="color:var(--coral);font-weight:800;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase">El Fondo</span>
+      <h2>Un fondo hecho por colaboradores, para colaboradores</h2>
+      <p>El Fondo Unidos nació para acompañar a los colaboradores en cada etapa de su vida: ahorrar con disciplina, acceder a crédito cuando más se necesita y disfrutar experiencias que fortalecen el bienestar personal y familiar.</p>
+      <p>Funcionamos bajo principios de solidaridad y transparencia. Cada aporte se convierte en oportunidades compartidas para toda nuestra comunidad.</p>
+      <a href="#afiliacion" class="btn btn-primary btn-sm" style="margin-top:10px">Forma parte de nosotros</a>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar"><div class="ico">🌱</div><strong>Bienestar</strong><small>Programas y convenios que mejoran tu calidad de vida.</small></div>
+      <div class="pillar"><div class="ico">🤲</div><strong>Solidaridad</strong><small>Apoyo mutuo entre asociados en los momentos clave.</small></div>
+      <div class="pillar"><div class="ico">📈</div><strong>Ahorro</strong><small>Educación financiera y hábitos que construyen futuro.</small></div>
+      <div class="pillar"><div class="ico">👨‍👩‍👧</div><strong>Familia</strong><small>Beneficios que llegan también a los tuyos.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENEFICIOS ============ -->
+<section class="block" id="beneficios">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Beneficios</span>
+      <h2>Todo lo que ganas al ser asociado</h2>
+      <p>Explora por categoría los beneficios que el Fondo podría ofrecerte.</p>
+    </div>
+    <div class="ben-tabs" id="benTabs"></div>
+    <div class="ben-grid" id="benGrid"></div>
+  </div>
+</section>
+
+<!-- ============ AFILIACIÓN ============ -->
+<section class="block bg-soft" id="afiliacion">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Afíliate</span>
+      <h2>Haz parte de nosotros</h2>
+      <p>Afiliarte es simple y rápido. Te acompañamos en cada paso.</p>
+    </div>
+    <div class="afil-wrap">
+      <div class="reveal">
+        <h3 style="font-size:1.3rem;margin-bottom:6px">Ventajas de pertenecer</h3>
+        <ul class="req-list">
+          <li>Acceso inmediato a ahorro programado y voluntario</li>
+          <li>Créditos con tasas preferenciales para asociados</li>
+          <li>Convenios con descuentos en salud, educación y ocio</li>
+          <li>Auxilios educativos y apoyo para tu formación</li>
+          <li>Participación en eventos y actividades familiares</li>
+        </ul>
+        <h3 style="font-size:1.3rem;margin:26px 0 6px">Proceso de afiliación</h3>
+        <div class="steps">
+          <div class="step"><span class="n">1</span><div><strong>Diligencia el formulario</strong><small>Completa tus datos básicos en pocos minutos.</small></div></div>
+          <div class="step"><span class="n">2</span><div><strong>Validación de requisitos</strong><small>Verificamos que cumplas las condiciones de ingreso.</small></div></div>
+          <div class="step"><span class="n">3</span><div><strong>Firma y activación</strong><small>Aceptas el reglamento y defines tu aporte mensual.</small></div></div>
+          <div class="step"><span class="n">4</span><div><strong>¡Bienvenido!</strong><small>Empiezas a disfrutar todos los beneficios.</small></div></div>
+        </div>
+        <h3 style="font-size:1.1rem;margin:20px 0 6px">Requisitos ilustrativos</h3>
+        <ul class="req-list">
+          <li>Ser colaborador activo de la empresa</li>
+          <li>Contrato vigente (término fijo o indefinido)</li>
+          <li>Autorizar el descuento de nómina del aporte mensual</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="afil-cta-box">
+          <h3>¿Listo para empezar?</h3>
+          <p>Diligencia el formulario de demostración y vive el proceso de afiliación de principio a fin.</p>
+          <button class="btn btn-primary" onclick="openAfil()">Iniciar afiliación →</button>
+        </div>
+        <div style="margin-top:28px">
+          <h3 style="font-size:1.15rem;margin-bottom:14px">Preguntas frecuentes de afiliación</h3>
+          <div class="faq-wrap" id="faqAfil" style="max-width:none"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONVENIOS ============ -->
+<section class="block" id="convenios">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Convenios</span>
+      <h2>Alianzas que suman a tu bienestar</h2>
+      <p>Posibles aliados comerciales con beneficios para los asociados.</p>
+    </div>
+    <div class="conv-cats" id="convCats"></div>
+    <div class="conv-grid" id="convGrid"></div>
+  </div>
+</section>
+
+<!-- ============ NOTICIAS ============ -->
+<section class="block bg-soft" id="noticias">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Noticias y novedades</span>
+      <h2>Lo que está pasando en el Fondo</h2>
+      <p>Actividades, campañas y comunicados para mantenerte al día.</p>
+    </div>
+    <div class="news-grid" id="newsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="block" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Preguntas frecuentes</span>
+      <h2>Resolvemos tus dudas</h2>
+      <p>Lo esencial para entender cómo funciona el Fondo Unidos.</p>
+    </div>
+    <div class="faq-wrap" id="faqMain"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="block bg-soft" id="contacto">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Contacto</span>
+      <h2>Hablemos</h2>
+      <p>¿Tienes una consulta? Escríbenos y te responderemos pronto.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="item"><span class="ico">📍</span><div><strong>Oficina</strong><small>Calle 123 #45-67, Piso 4 — Bogotá, Colombia</small></div></div>
+        <div class="item"><span class="ico">📞</span><div><strong>Teléfono</strong><small>(601) 000 0000 — Ext. 150</small></div></div>
+        <div class="item"><span class="ico">✉️</span><div><strong>Correo</strong><small>contacto@fondounidos.demo</small></div></div>
+        <div class="item"><span class="ico">🕐</span><div><strong>Horario</strong><small>Lunes a viernes, 8:00 a.m. – 5:00 p.m.</small></div></div>
+        <div class="item"><span class="ico">💬</span><div><strong>WhatsApp</strong><small>+57 300 000 0000 (demostrativo)</small></div></div>
+      </div>
+      <div class="form-card reveal">
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field"><label>Nombre <span class="req">*</span></label><input type="text" name="nombre" data-rule="required" /><span class="msg">Ingresa tu nombre.</span></div>
+            <div class="field"><label>Correo <span class="req">*</span></label><input type="email" name="correo" data-rule="email" /><span class="msg">Correo no válido.</span></div>
+          </div>
+          <div class="field"><label>Asunto <span class="req">*</span></label><input type="text" name="asunto" data-rule="required" /><span class="msg">Indica el asunto.</span></div>
+          <div class="field"><label>Mensaje <span class="req">*</span></label><textarea name="mensaje" rows="4" data-rule="required"></textarea><span class="msg">Escribe tu mensaje.</span></div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Enviar consulta</button>
+          <p style="font-size:.75rem;color:var(--gris);text-align:center;margin-top:12px">Formulario demostrativo — no se envía ni almacena información real.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo"><span class="mark">FU</span><span>Fondo Unidos<small>Bienestar que crece contigo</small></span></div>
+        <p class="foot-about">Fondo de empleados comprometido con el ahorro, el crédito justo y el bienestar de nuestra comunidad de asociados.</p>
+      </div>
+      <div><h5>Navegación</h5><ul><li><a href="#nosotros">El Fondo</a></li><li><a href="#beneficios">Beneficios</a></li><li><a href="#convenios">Convenios</a></li><li><a href="#noticias">Noticias</a></li></ul></div>
+      <div><h5>Asociados</h5><ul><li><a href="#afiliacion">Afiliación</a></li><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      <div><h5>Contacto</h5><ul><li>Calle 123 #45-67, Bogotá</li><li>(601) 000 0000</li><li>contacto@fondounidos.demo</li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Fondo Unidos — Información demostrativa. Prototipo de presentación.</span>
+      <span>Hecho como propuesta inicial · Datos ficticios</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODAL GENÉRICO ============ -->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal"></div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast">✅ <span id="toastMsg"></span></div>
+
+<script>
+/* ============================================================
+   DATOS EDITABLES
+   Cambia aquí los beneficios, convenios, noticias y preguntas.
+   Cada bloque está comentado. Los iconos son emojis; puedes
+   reemplazarlos por <img> si prefieres imágenes reales.
+   ============================================================ */
+
+/* ---- BENEFICIOS (por categoría) ---- */
+const BENEFICIOS = {
+  "Ahorro": {icon:"💰", color:"var(--verde-claro)", items:[
+    {n:"Ahorro permanente", d:"Un aporte mensual constante que construye tu capital como asociado.", adv:"Rendimientos para tu futuro", det:"El ahorro permanente es el aporte base que te acredita como asociado. Se descuenta mensualmente y crece con el tiempo, sirviendo además como respaldo para acceder a créditos con mejores condiciones."},
+    {n:"Ahorro voluntario", d:"Guarda montos adicionales cuando quieras, con total flexibilidad.", adv:"Disponible según reglamento", det:"Complementa tu ahorro permanente con aportes voluntarios. Puedes aumentar o ajustar el monto según tu capacidad, y disponer de él bajo las condiciones definidas en el reglamento."},
+    {n:"Ahorro programado", d:"Define una meta y ahorra de forma automática para cumplirla.", adv:"Ideal para metas concretas", det:"Perfecto para vacaciones, estudios o la cuota inicial de una vivienda. Programas un monto y un plazo, y el fondo te ayuda a mantener la disciplina hasta alcanzar tu objetivo."},
+    {n:"Incentivos al ahorro", d:"Reconocimientos y beneficios para quienes ahorran constantemente.", adv:"Premiamos tu constancia", det:"Los asociados con hábitos de ahorro sostenidos acceden a incentivos especiales, como bonificaciones o condiciones preferenciales en otros servicios del fondo."}
+  ]},
+  "Créditos": {icon:"🏦", color:"#fff0e9", items:[
+    {n:"Libre inversión", d:"Dinero para lo que necesites, con cuotas que se ajustan a ti.", adv:"Aprobación ágil", det:"Un crédito flexible para cualquier propósito: consolidar deudas, un viaje o un gasto imprevisto. Con tasas preferenciales por ser asociado y descuento cómodo por nómina."},
+    {n:"Crédito educativo", d:"Financia tus estudios o los de tu familia con condiciones blandas.", adv:"Invierte en tu futuro", det:"Pensado para matrículas, posgrados o cursos. Busca que la educación nunca sea una barrera, con plazos amplios y tasas favorables."},
+    {n:"Crédito de vivienda", d:"Apoyo para compra, mejora o cuota inicial de tu hogar.", adv:"Plazos amplios", det:"Un impulso para cumplir el sueño de vivienda propia, ya sea para la cuota inicial, remodelaciones o compra, con acompañamiento del fondo."},
+    {n:"Crédito de emergencia", d:"Respuesta rápida cuando surge un imprevisto.", adv:"Desembolso prioritario", det:"Para situaciones urgentes de salud o calamidad. Un proceso simplificado y prioritario que te respalda justo cuando más lo necesitas."}
+  ]},
+  "Bienestar": {icon:"🌿", color:"#eafaf2", items:[
+    {n:"Convenios comerciales", d:"Descuentos en establecimientos aliados para ti y tu familia.", adv:"Ahorro en tu día a día", det:"Accede a tarifas especiales en una red de aliados: desde restaurantes hasta servicios de salud, aprovechando tu condición de asociado."},
+    {n:"Actividad deportiva", d:"Apoyo y convenios para que te mantengas activo y saludable.", adv:"Cuerpo y mente sanos", det:"Convenios con gimnasios y escuelas deportivas, además de torneos internos para fomentar hábitos saludables entre los asociados."},
+    {n:"Salud y bienestar", d:"Programas de prevención y acompañamiento integral.", adv:"Cuidamos de ti", det:"Jornadas de salud, charlas de bienestar y acompañamiento emocional como parte del compromiso del fondo con tu calidad de vida."},
+    {n:"Actividades familiares", d:"Experiencias pensadas para disfrutar con los tuyos.", adv:"Bienestar compartido", det:"Eventos y actividades donde tu familia también es protagonista, fortaleciendo el sentido de comunidad del fondo."}
+  ]},
+  "Educación": {icon:"🎓", color:"#e8f1f7", items:[
+    {n:"Auxilios educativos", d:"Apoyo económico para matrículas y útiles escolares.", adv:"Menos carga, más estudio", det:"Subsidios parciales para apoyar la educación de los asociados y sus hijos, reduciendo el peso de los gastos escolares."},
+    {n:"Capacitaciones", d:"Talleres y cursos para fortalecer tus habilidades.", adv:"Crece profesionalmente", det:"Programas de formación en temas financieros, tecnológicos y de desarrollo personal, gratuitos o con tarifas especiales para asociados."},
+    {n:"Programas de formación", d:"Rutas de aprendizaje para tu crecimiento continuo.", adv:"Aprendizaje a tu ritmo", det:"Convenios con instituciones educativas que te permiten avanzar en tu formación con descuentos y facilidades de pago."},
+    {n:"Apoyo para estudios", d:"Acompañamiento y recursos para quienes estudian.", adv:"No estás solo", det:"Orientación, becas parciales y créditos educativos que se combinan para que puedas culminar tus metas académicas."}
+  ]},
+  "Recreación y cultura": {icon:"🎉", color:"#fff7e0", items:[
+    {n:"Celebraciones especiales", d:"Detalles y eventos en las fechas que importan.", adv:"Momentos memorables", det:"El fondo celebra contigo cumpleaños, el día de la familia y fechas especiales con detalles y actividades para los asociados."},
+    {n:"Actividades de integración", d:"Espacios para compartir y fortalecer lazos.", adv:"Comunidad más unida", det:"Jornadas recreativas, caminatas y encuentros que conectan a los asociados más allá del trabajo."},
+    {n:"Eventos familiares", d:"Planes diseñados para disfrutar en familia.", adv:"Diversión para todos", det:"Días de parque, festivales y actividades infantiles donde tu familia vive la experiencia de pertenecer al fondo."},
+    {n:"Salidas recreativas", d:"Paseos y experiencias a precios preferenciales.", adv:"Desconéctate y disfruta", det:"Excursiones y planes turísticos con tarifas especiales, para que descansar también sea parte de tus beneficios."}
+  ]}
+};
+
+/* ---- CONVENIOS (por categoría) ---- */
+const CONVENIOS = [
+  {cat:"Salud", nombre:"Centro Médico Vitalis", tipo:"Consultas con descuento", color:"var(--verde)"},
+  {cat:"Salud", nombre:"Óptica ClaraVista", tipo:"20% en monturas", color:"var(--verde)"},
+  {cat:"Educación", nombre:"Instituto AprendeMás", tipo:"Matrículas preferenciales", color:"var(--azul)"},
+  {cat:"Educación", nombre:"Academia DigitalPro", tipo:"Cursos con beca parcial", color:"var(--azul)"},
+  {cat:"Entretenimiento", nombre:"CinePlanet", tipo:"2x1 entre semana", color:"var(--coral)"},
+  {cat:"Entretenimiento", nombre:"Parque AventuraKids", tipo:"Entrada familiar", color:"var(--coral)"},
+  {cat:"Restaurantes", nombre:"Sabores del Valle", tipo:"15% en tu cuenta", color:"var(--amarillo)"},
+  {cat:"Restaurantes", nombre:"Café Encuentro", tipo:"Segunda bebida gratis", color:"var(--amarillo)"},
+  {cat:"Turismo", nombre:"ViajaFácil Tours", tipo:"Planes con financiación", color:"var(--azul)"},
+  {cat:"Turismo", nombre:"Hotel Brisa Serena", tipo:"Tarifa de asociado", color:"var(--azul)"},
+  {cat:"Comercio", nombre:"Almacenes La Esquina", tipo:"Descuentos de temporada", color:"var(--verde)"},
+  {cat:"Servicios personales", nombre:"Estética Renueva", tipo:"10% en servicios", color:"var(--coral)"}
+];
+
+/* ---- NOTICIAS ---- */
+const NOTICIAS = [
+  {chip:"Actividad", fecha:"20 Nov 2026", color:"linear-gradient(135deg,var(--verde),var(--azul))", ico:"🏃", titulo:"Caminata ecológica de fin de año", texto:"Únete a nuestra jornada al aire libre para asociados y sus familias. Cupos limitados, inscripciones abiertas."},
+  {chip:"Campaña", fecha:"15 Nov 2026", color:"linear-gradient(135deg,var(--coral),var(--amarillo))", ico:"💵", titulo:"Reto de ahorro «Mi meta 2027»", texto:"Participa en la campaña que premia la constancia. Define tu meta y acumula beneficios durante el año."},
+  {chip:"Convenio", fecha:"8 Nov 2026", color:"linear-gradient(135deg,var(--azul),var(--verde))", ico:"🤝", titulo:"Nueva alianza con Centro Médico Vitalis", texto:"Ahora los asociados acceden a consultas y exámenes con tarifas preferenciales en un nuevo aliado de salud."},
+  {chip:"Comunicado", fecha:"1 Nov 2026", color:"linear-gradient(135deg,var(--verde-oscuro),var(--verde))", ico:"📢", titulo:"Resultados de la asamblea anual", texto:"Conoce las decisiones tomadas y los nuevos beneficios aprobados para el próximo periodo del fondo."},
+  {chip:"Evento", fecha:"25 Oct 2026", color:"linear-gradient(135deg,var(--amarillo),var(--coral))", ico:"🎈", titulo:"Día de la familia Fondo Unidos", texto:"Una tarde de juegos, música y actividades para compartir con los tuyos. ¡Gracias a todos los que asistieron!"},
+  {chip:"Beneficio", fecha:"18 Oct 2026", color:"linear-gradient(135deg,var(--azul),var(--coral))", ico:"🎓", titulo:"Ampliamos los auxilios educativos", texto:"Más cobertura y nuevos montos de apoyo para la formación de los asociados y sus hijos en 2027."}
+];
+
+/* ---- FAQ afiliación ---- */
+const FAQ_AFIL = [
+  {q:"¿Quiénes pueden afiliarse?", a:"Todo colaborador activo de la empresa con contrato vigente puede solicitar su afiliación al fondo."},
+  {q:"¿Cómo inicio mi afiliación?", a:"Diligenciando el formulario de esta página. El equipo del fondo valida tus datos y te guía en los siguientes pasos."},
+  {q:"¿Cuánto debo aportar?", a:"El aporte mínimo es definido por el reglamento y se descuenta por nómina. Puedes aumentarlo con ahorro voluntario."}
+];
+
+/* ---- FAQ principal ---- */
+const FAQ_MAIN = [
+  {q:"¿Qué es un fondo de empleados?", a:"Es una organización solidaria, sin ánimo de lucro, formada por los trabajadores de una empresa para fomentar el ahorro, otorgar créditos y brindar beneficios de bienestar a sus asociados."},
+  {q:"¿Quiénes pueden afiliarse?", a:"Los colaboradores activos de la empresa que cumplan los requisitos de ingreso definidos en el reglamento, principalmente tener contrato vigente."},
+  {q:"¿Cómo puedo iniciar mi afiliación?", a:"Diligencia el formulario de afiliación disponible en el portal. Luego el fondo valida la información y formaliza tu ingreso."},
+  {q:"¿Qué beneficios puedo obtener?", a:"Ahorro, créditos con tasas preferenciales, convenios comerciales, auxilios educativos y actividades de recreación para ti y tu familia."},
+  {q:"¿Cómo funcionan los ahorros?", a:"Realizas un aporte mensual (permanente) que se descuenta por nómina y puedes complementarlo con ahorro voluntario o programado según tus metas."},
+  {q:"¿Cómo puedo solicitar un crédito?", a:"Como asociado puedes solicitar diferentes líneas de crédito. El monto y las condiciones dependen de tu antigüedad y capacidad, según el reglamento."},
+  {q:"¿Dónde puedo consultar mis beneficios?", a:"En este portal encuentras el catálogo completo de beneficios y convenios. En una versión real tendrías además un espacio personalizado de asociado."}
+];
+
+/* ============================================================
+   RENDERIZADO
+   ============================================================ */
+
+/* Beneficios con pestañas */
+const benTabs=document.getElementById('benTabs');
+const benGrid=document.getElementById('benGrid');
+const cats=Object.keys(BENEFICIOS);
+cats.forEach((cat,i)=>{
+  const b=document.createElement('button');
+  b.className='ben-tab'+(i===0?' active':'');
+  b.innerHTML=`<span>${BENEFICIOS[cat].icon}</span> ${cat}`;
+  b.onclick=()=>{document.querySelectorAll('.ben-tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');renderBen(cat);};
+  benTabs.appendChild(b);
+});
+function renderBen(cat){
+  const data=BENEFICIOS[cat];
+  benGrid.innerHTML='';
+  data.items.forEach((it,idx)=>{
+    const c=document.createElement('div');
+    c.className='ben-card';
+    c.innerHTML=`<div class="ico" style="background:${data.color}">${data.icon}</div>
+      <h4>${it.n}</h4><p>${it.d}</p>
+      <span class="adv">★ ${it.adv}</span>
+      <button class="more">Conocer más →</button>`;
+    c.querySelector('.more').onclick=()=>openBenDetail(cat,it);
+    benGrid.appendChild(c);
+  });
+}
+renderBen(cats[0]);
+
+/* Convenios con filtro */
+const convCats=document.getElementById('convCats');
+const convGrid=document.getElementById('convGrid');
+const uniqueCats=['Todos',...new Set(CONVENIOS.map(c=>c.cat))];
+uniqueCats.forEach((cat,i)=>{
+  const b=document.createElement('button');
+  b.className='ben-tab'+(i===0?' active':'');
+  b.textContent=cat;
+  b.onclick=()=>{document.querySelectorAll('#convCats .ben-tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');renderConv(cat);};
+  convCats.appendChild(b);
+});
+function renderConv(cat){
+  convGrid.innerHTML='';
+  CONVENIOS.filter(c=>cat==='Todos'||c.cat===cat).forEach(c=>{
+    const initials=c.nombre.split(' ').slice(0,2).map(w=>w[0]).join('');
+    const el=document.createElement('div');
+    el.className='conv-card';
+    el.innerHTML=`<div class="logo-ph" style="background:${c.color}">${initials}</div>
+      <strong>${c.nombre}</strong><small>${c.tipo}</small>
+      <span class="cat-chip">${c.cat}</span>`;
+    convGrid.appendChild(el);
+  });
+}
+renderConv('Todos');
+
+/* Noticias */
+const newsGrid=document.getElementById('newsGrid');
+NOTICIAS.forEach(n=>{
+  const el=document.createElement('div');
+  el.className='news-card';
+  el.innerHTML=`<div class="thumb" style="background:${n.color}">${n.ico}</div>
+    <div class="body"><div class="meta"><span class="chip">${n.chip}</span><span class="date">${n.fecha}</span></div>
+    <h4>${n.titulo}</h4><p>${n.texto}</p></div>`;
+  newsGrid.appendChild(el);
+});
+
+/* FAQ render */
+function renderFaq(container,data){
+  const wrap=document.getElementById(container);
+  data.forEach(f=>{
+    const item=document.createElement('div');
+    item.className='faq-item';
+    item.innerHTML=`<button class="faq-q">${f.q}<span class="plus">+</span></button>
+      <div class="faq-a"><div class="inner">${f.a}</div></div>`;
+    const q=item.querySelector('.faq-q');
+    const a=item.querySelector('.faq-a');
+    q.onclick=()=>{
+      const open=item.classList.contains('open');
+      wrap.querySelectorAll('.faq-item').forEach(it=>{it.classList.remove('open');it.querySelector('.faq-a').style.maxHeight=null;});
+      if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
+    };
+    wrap.appendChild(item);
+  });
+}
+renderFaq('faqMain',FAQ_MAIN);
+renderFaq('faqAfil',FAQ_AFIL);
+
+/* ============================================================
+   MODALES
+   ============================================================ */
+const modalBg=document.getElementById('modalBg');
+const modal=document.getElementById('modal');
+function closeModal(){modalBg.classList.remove('show');document.body.style.overflow='';}
+function showModal(html){modal.innerHTML=html;modalBg.classList.add('show');document.body.style.overflow='hidden';}
+
+/* Detalle de beneficio */
+function openBenDetail(cat,it){
+  const data=BENEFICIOS[cat];
+  showModal(`
+    <div class="modal-head"><h3>${it.n}</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="modal-detail-ico" style="background:${data.color}">${data.icon}</div>
+      <span class="adv" style="margin-bottom:16px;display:inline-flex">★ ${it.adv}</span>
+      <p style="margin-bottom:16px;color:var(--gris)">${it.det}</p>
+      <div style="background:var(--gris-claro);padding:16px;border-radius:12px;font-size:.85rem;color:var(--gris)">
+        <strong style="color:var(--tinta)">Categoría:</strong> ${cat} · <em>Información demostrativa</em>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:20px" onclick="closeModal();document.getElementById('afiliacion').scrollIntoView()">Quiero afiliarme para acceder →</button>
+    </div>`);
+}
+
+/* ============================================================
+   FORMULARIO DE AFILIACIÓN (modal con validación)
+   ============================================================ */
+function openAfil(){
+  showModal(`
+    <div class="modal-head"><h3>Formulario de afiliación</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <p style="color:var(--gris);font-size:.88rem;margin-bottom:20px">Diligencia tus datos. <em>Formulario demostrativo: no se envía ni almacena información real.</em></p>
+      <form id="afilForm" novalidate>
+        <div class="form-row">
+          <div class="field"><label>Nombres <span class="req">*</span></label><input name="nombres" data-rule="required"><span class="msg">Campo obligatorio.</span></div>
+          <div class="field"><label>Apellidos <span class="req">*</span></label><input name="apellidos" data-rule="required"><span class="msg">Campo obligatorio.</span></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Tipo de documento <span class="req">*</span></label>
+            <select name="tipodoc" data-rule="required"><option value="">Selecciona...</option><option>Cédula de ciudadanía</option><option>Cédula de extranjería</option><option>Pasaporte</option></select><span class="msg">Selecciona una opción.</span></div>
+          <div class="field"><label>Número de documento <span class="req">*</span></label><input name="numdoc" data-rule="numdoc" inputmode="numeric"><span class="msg">Solo números (mín. 6 dígitos).</span></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Correo electrónico <span class="req">*</span></label><input name="correo" type="email" data-rule="email"><span class="msg">Correo no válido.</span></div>
+          <div class="field"><label>Número de celular <span class="req">*</span></label><input name="celular" data-rule="celular" inputmode="numeric"><span class="msg">Debe tener 10 dígitos.</span></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Área o dependencia <span class="req">*</span></label><input name="area" data-rule="required"><span class="msg">Campo obligatorio.</span></div>
+          <div class="field"><label>Fecha de nacimiento <span class="req">*</span></label><input name="nacimiento" type="date" data-rule="mayoredad"><span class="msg">Debes ser mayor de edad.</span></div>
+        </div>
+        <div class="field"><label>Sede <span class="req">*</span></label>
+          <select name="sede" data-rule="required"><option value="">Selecciona...</option><option>Sede Principal</option><option>Sede Norte</option><option>Sede Sur</option><option>Teletrabajo</option></select><span class="msg">Selecciona una sede.</span></div>
+        <div class="field check-field" style="margin-top:4px">
+          <input type="checkbox" name="terminos" id="terminos" data-rule="check">
+          <label for="terminos" style="font-weight:400;margin:0">He leído y acepto los <a href="#" onclick="event.preventDefault();showTerms()">términos y condiciones</a> del fondo. <span class="req">*</span><span class="msg">Debes aceptar los términos.</span></label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:18px">Enviar afiliación →</button>
+      </form>
+    </div>`);
+  document.getElementById('afilForm').addEventListener('submit',handleAfilSubmit);
+}
+
+function showTerms(){
+  showModal(`
+    <div class="modal-head"><h3>Términos y condiciones</h3><button class="modal-close" onclick="openAfil()">✕</button></div>
+    <div class="modal-body" style="font-size:.9rem;color:var(--gris)">
+      <p style="margin-bottom:12px"><em>Texto demostrativo de ejemplo.</em></p>
+      <p style="margin-bottom:12px">Al afiliarse, el colaborador acepta realizar el aporte mensual definido en el reglamento del fondo, autorizando su descuento por nómina.</p>
+      <p style="margin-bottom:12px">Los datos suministrados se tratan conforme a la política de protección de datos. En este prototipo <strong>no se almacena información real</strong>.</p>
+      <p>El presente documento es ilustrativo y no constituye un acuerdo vinculante.</p>
+      <button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="openAfil()">← Volver al formulario</button>
+    </div>`);
+}
+
+/* ---- Validaciones ---- */
+const rules={
+  required:v=>v.trim()!=='',
+  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+  numdoc:v=>/^\d{6,}$/.test(v.trim()),
+  celular:v=>/^\d{10}$/.test(v.trim()),
+  check:(v,el)=>el.checked,
+  mayoredad:v=>{if(!v)return false;const d=new Date(v);const h=new Date();const edad=(h-d)/(31557600000);return edad>=18;}
+};
+function validateField(field){
+  const input=field.querySelector('[data-rule]');
+  if(!input)return true;
+  const rule=input.dataset.rule;
+  const val=input.type==='checkbox'?'':input.value;
+  const ok=rules[rule](val,input);
+  field.classList.toggle('error',!ok);
+  field.classList.toggle('ok',ok&&input.type!=='checkbox');
+  return ok;
+}
+function wireLiveValidation(form){
+  form.querySelectorAll('[data-rule]').forEach(input=>{
+    const field=input.closest('.field');
+    const ev=input.type==='checkbox'||input.tagName==='SELECT'?'change':'blur';
+    input.addEventListener(ev,()=>validateField(field));
+    input.addEventListener('input',()=>{if(field.classList.contains('error'))validateField(field);});
+  });
+}
+
+function handleAfilSubmit(e){
+  e.preventDefault();
+  const form=e.target;
+  wireLiveValidation(form);
+  let valid=true;
+  form.querySelectorAll('.field').forEach(f=>{if(!validateField(f))valid=false;});
+  if(!valid){
+    const firstErr=form.querySelector('.field.error');
+    if(firstErr)firstErr.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  const nombre=form.nombres.value.trim();
+  const code='FU-'+Math.floor(100000+Math.random()*900000);
+  showModal(`
+    <div class="modal-body">
+      <div class="success">
+        <div class="check">✓</div>
+        <h3>¡Afiliación registrada!</h3>
+        <p>Gracias, <strong>${nombre}</strong>. Tu solicitud fue recibida correctamente.</p>
+        <div class="code">Radicado ${code}</div>
+        <p style="font-size:.85rem">En una versión real, el fondo validaría tus datos y te contactaría para finalizar el proceso.</p>
+        <p style="font-size:.78rem;color:var(--gris);margin-top:4px"><em>Registro demostrativo — no se almacenó información real.</em></p>
+        <button class="btn btn-primary" style="margin-top:20px" onclick="closeModal()">Entendido</button>
+      </div>
+    </div>`);
+}
+
+/* Contacto */
+const contactForm=document.getElementById('contactForm');
+wireLiveValidation(contactForm);
+contactForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  let valid=true;
+  contactForm.querySelectorAll('.field').forEach(f=>{if(!validateField(f))valid=false;});
+  if(!valid)return;
+  contactForm.reset();
+  contactForm.querySelectorAll('.field').forEach(f=>f.classList.remove('ok','error'));
+  showToast('Mensaje enviado (demostrativo). ¡Gracias!');
+});
+
+/* ============================================================
+   UI: menú, toast, scroll reveal
+   ============================================================ */
+function toggleMenu(){document.getElementById('menu').classList.toggle('open');}
+function closeMenu(){document.getElementById('menu').classList.remove('open');}
+
+const toast=document.getElementById('toast');
+function showToast(msg){document.getElementById('toastMsg').textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3200);}
+
+/* Scroll reveal */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* Cerrar modal con ESC */
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>
